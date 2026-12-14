@@ -4,7 +4,12 @@
   var root = document.documentElement;
   root.classList.add('js');
   var prefs = {};
-  try { prefs = JSON.parse(localStorage.getItem('ayamatsu:prefs') || '{}') || {}; } catch (e) {}
+  try {
+    var raw = localStorage.getItem('reif:prefs')
+      || localStorage.getItem('ayamatsu:prefs')
+      || localStorage.getItem('kasaneru:prefs');
+    prefs = JSON.parse(raw || '{}') || {};
+  } catch (e) {}
 
   var rawTheme = prefs.theme || 'night';
   var resolved = rawTheme === 'system'

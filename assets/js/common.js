@@ -1,7 +1,8 @@
 // Shared helpers: catalog, progress, bookmarks, reading preferences, settings dialog, menu.
 
 export const WPM = 200;
-const PREFS_KEY = 'ayamatsu:prefs';
+const PREFS_KEY = 'reif:prefs';
+const LEGACY_PREFS_KEYS = ['ayamatsu:prefs', 'kasaneru:prefs'];
 const PROGRESS_KEY = 'ayamatsu:progress';
 const BOOKMARKS_KEY = 'ayamatsu:bookmarks';
 const LAST_KEY = 'ayamatsu:last';
@@ -163,7 +164,18 @@ export function removeBookmark(chapterId, paragraphIndex) {
 /* ---------- preferences ---------- */
 
 export function getPrefs() {
-  return { ...DEFAULT_PREFS, ...readJSON(PREFS_KEY, {}) };
+  const shared = readJSON(PREFS_KEY, null);
+  if (shared && typeof shared === 'object') {
+    return { ...DEFAULT_PREFS, ...shared };
+  }
+  for (const key of LEGACY_PREFS_KEYS) {
+    const legacy = readJSON(key, null);
+    if (legacy && typeof legacy === 'object') {
+      writeJSON(PREFS_KEY, legacy);
+      return { ...DEFAULT_PREFS, ...legacy };
+    }
+  }
+  return { ...DEFAULT_PREFS };
 }
 
 function resolveTheme(themePref) {
@@ -205,6 +217,15 @@ export function setPrefs(patch) {
 matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
   const p = getPrefs();
   if (p.theme === 'system') applyPrefs(p);
+});
+
+// Sync reading preferences across open Re:IF tabs (Ayamatsu <-> Kasaneru) in real time.
+addEventListener('storage', (e) => {
+  if (e.key === PREFS_KEY) {
+    const next = getPrefs();
+    applyPrefs(next);
+    document.dispatchEvent(new CustomEvent('prefs:change', { detail: next }));
+  }
 });
 
 /* ---------- settings dialog ---------- */
