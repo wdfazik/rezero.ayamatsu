@@ -174,10 +174,17 @@ function renderLines(lines) {
       return;
     }
     if (isEndingMarker(line)) {
-      const endP = document.createElement('p');
-      endP.className = 'chapter__ending';
-      endP.textContent = 'КОНЕЦ';
-      frag.append(endP);
+      const endWrap = document.createElement('div');
+      endWrap.className = 'chapter__ending';
+      endWrap.setAttribute('role', 'heading');
+      endWrap.setAttribute('aria-level', '2');
+      endWrap.innerHTML =
+        '<span class="chapter__ending-line" aria-hidden="true"></span>'
+        + '<span class="chapter__ending-pip" aria-hidden="true"></span>'
+        + '<span class="chapter__ending-word">КОНЕЦ</span>'
+        + '<span class="chapter__ending-pip" aria-hidden="true"></span>'
+        + '<span class="chapter__ending-line chapter__ending-line--right" aria-hidden="true"></span>';
+      frag.append(endWrap);
       lastWasBreak = true;
       return;
     }
