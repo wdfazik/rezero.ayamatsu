@@ -309,10 +309,10 @@ button { font: inherit; color: inherit; }
   margin-top: 20px;
   font-weight: 400;
 }
-.hero__title .line { display: block; overflow: clip; padding-bottom: .1em; }
+.hero__title .line { display: block; overflow-x: visible; overflow-y: clip; padding-bottom: .1em; }
 .hero__title .line__in { display: inline-block; }
 .hero__title > .line:first-child {
-  font: 600 clamp(76px, 12.4vw, 188px)/.88 var(--f-display);
+  font: 600 clamp(64px, 9.6vw, 152px)/.9 var(--f-display);
   letter-spacing: -.025em;
 }
 .hero__sub {
@@ -1558,7 +1558,7 @@ body.has-dock-open .toast { bottom: max(116px, calc(108px + env(safe-area-inset-
   .hero { padding-block: 22px 28px; align-items: start; }
   .hero__grid { gap: 18px; }
   .hero__title { margin-top: 12px; }
-  .hero__title > .line:first-child { font-size: clamp(52px, 15.5vw, 84px); }
+  .hero__title > .line:first-child { font-size: clamp(48px, 14vw, 80px); }
   .hero__sub { font-size: clamp(21px, 6vw, 28px); }
   .hero__lead { margin-top: 14px; font-size: 15px; line-height: 1.6; }
   .hero__actions { margin-top: 20px; gap: 10px; }

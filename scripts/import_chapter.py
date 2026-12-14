@@ -479,7 +479,8 @@ def main(argv: list[str] | None = None) -> int:
         help="Тип записи: prologue, chapter, interlude, special или afterword; по умолчанию определяется автоматически",
     )
     parser.add_argument("--position", type=int, help="Позиция в оглавлении (начиная с 1); по умолчанию — в конец")
-    parser.add_argument("--upcoming", help="Задать текст строки «Скоро» внизу оглавления (передайте пустую строку \"\", чтобы убрать)")
+    parser.add_argument("--upcoming", nargs="?", const="", help="Задать текст строки «Скоро» внизу оглавления (без значения — убрать)")
+    parser.add_argument("--no-upcoming", action="store_true", help="Убрать строку «Скоро» внизу оглавления")
     parser.add_argument("--keep-header", action="store_true", help="Не вырезать строки до первого разделителя × × × (для одиночной главы)")
     parser.add_argument("-i", "--interactive", action="store_true", help="Подтвердить/уточнить метаданные в консоли (для одиночной главы)")
     parser.add_argument("--dry-run", action="store_true", help="Показать результат без записи файлов")
@@ -493,7 +494,9 @@ def main(argv: list[str] | None = None) -> int:
 
     catalog = load_catalog(index_path)
 
-    if args.upcoming is not None:
+    if args.no_upcoming:
+        catalog.pop("upcoming", None)
+    elif args.upcoming is not None:
         if args.upcoming.strip():
             catalog["upcoming"] = args.upcoming.strip()
         else:

@@ -47,7 +47,7 @@ python scripts/import_chapter.py "F:\РеЗеро\Мои переводы\Pride 
 
 #### Импортировать все главы сразу (и убрать плашку «Скоро»)
 ```powershell
-python scripts/import_chapter.py "F:\РеЗеро\Мои переводы\Pride IF Blu-Ray\PRIDE IF (оформленный v3).docx" --split-book --upcoming ""
+python scripts/import_chapter.py "F:\РеЗеро\Мои переводы\Pride IF Blu-Ray\PRIDE IF (оформленный v3).docx" --split-book --no-upcoming
 ```
 
 #### Импортировать или обновить только выбранные главы
@@ -106,7 +106,8 @@ python scripts/import_chapter.py interlude-01.docx --kind interlude --position 4
 | `--jp`, `--japanese` | Переопределить японское название |
 | `--kind` | Тип записи: `prologue`, `chapter`, `interlude`, `special`, `afterword` |
 | `--position N` | Вставить главу на позицию `N` в оглавлении (с 1) |
-| `--upcoming TEXT` | Задать текст «Скоро» внизу оглавления (или `""`, чтобы убрать) |
+| `--upcoming TEXT` | Задать текст «Скоро» внизу оглавления |
+| `--no-upcoming` | Убрать строку «Скоро» внизу оглавления |
 | `--keep-header` | Не вырезать строки до первого `× × ×` (для одиночной главы) |
 | `-i`, `--interactive` | Проверить и отредактировать метаданные в консоли |
 | `--dry-run` | Пробный запуск без записи файлов |
