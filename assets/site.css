@@ -962,6 +962,19 @@ html[data-indent='on'] .settings__sample p { text-indent: 1.4em; }
   text-transform: uppercase;
   color: var(--accent);
 }
+.chapter__figure {
+  margin: 2.2em auto 1.4em;
+  text-align: center;
+}
+.chapter__figure img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 56px rgb(0 0 0 / .35);
+}
 
 .chapter__end { margin-top: 64px; }
 .chapter__fin {
