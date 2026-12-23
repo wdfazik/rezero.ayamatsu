@@ -45,7 +45,7 @@ loadCatalog()
     const id = params.get('id') || catalog.chapters[0]?.id;
     const meta = catalog.chapters.find((c) => c.id === id);
     if (!meta) return notFound(id);
-    const res = await fetch(`data/chapters/${meta.file || meta.id + '.json'}`);
+    const res = await fetch(`data/chapters/${meta.file || meta.id + '.json'}`, { cache: 'no-cache' });
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
     current = {
